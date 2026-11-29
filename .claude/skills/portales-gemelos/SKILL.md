@@ -1,12 +1,12 @@
 ---
 name: portales-gemelos
-description: Los portales de Mauricio (web-mauricio) y de Fernanda (web-fernanda) son gemelos: misma plantilla, mismo CMS, misma base. Usar SIEMPRE antes de cambiar código, estilos, panel o datos en cualquiera de los repos, y antes de publicar.
+description: Los portales de Mauricio (web-mauricio) y de Fernanda (web-fernanda) son gemelos: misma plantilla, mismo CMS, misma base. Usar antes de cambiar código, estilos, panel o datos en cualquiera de los repos, y antes de publicar.
 ---
 
 # Portales gemelos (Mauricio y Fernanda)
 
 ## Regla central
-**Todo cambio de marca personal (código, estilos, panel, datos) se hace en los dos portales**, salvo que sea exclusivo de un sitio (ver «Diferencias»). Si el pedido menciona uno solo, asumir que aplica a ambos y confirmar solo si hay duda. Nunca dejar un sitio con un estilo, componente o tecnología distinta del otro («no Frankenstein»).
+**La paridad es la opción por defecto, no una obligación: los dos portales se desarrollan siempre juntos.** Un cambio de marca personal (código, estilos, panel, datos) se hace en los dos, salvo que sea exclusivo de un sitio (ver «Diferencias») o que el usuario pida expresamente hacerlo en uno solo. Si el pedido menciona uno solo, asumir que aplica a ambos y confirmar solo si hay duda; si queda algo distinto a propósito, avisar qué. Mejor no mezclar estilos, componentes o tecnologías distintas entre los dos sin que el usuario lo decida.
 
 | | Mauricio | Fernanda |
 |---|---|---|
@@ -23,14 +23,14 @@ Stack igual en ambos: Astro 5 (sitio estático) + Preact (panel `/admin/`) + Sup
 ## Backend
 - **`D:\Dev\_Mauglab\servidor\infra`** — backend, migraciones y docs (repo git local, sin remoto).
 
-## Archivos que deben ser IDÉNTICOS entre los dos portales (salvo la ruta de los imports)
+## Archivos que normalmente son IDÉNTICOS entre los dos portales (salvo la ruta de los imports)
 - `src/styles/personal-profile.css`, `src/styles/admin.css`.
 - Panel: `AdminShell.tsx`, `AbmResource.tsx`, `CasesModule.tsx`, `BlogModule.tsx`, `SocialsEditor.tsx`, `SectionsEditor.tsx`, `ImagesModule.tsx` (sección «Imágenes»: lo que cambia entre portales llega por props desde `AdminApp.tsx`), `shared/WizardModal.tsx`, `shared/BusyOverlay.tsx`.
 - Reparto de la galería de Sobre mí: `src/data/gallery-slots.ts` (lo usan el sitio y el panel).
 - Modelo de casos: `src/data/case-model.ts`, `src/data/case-templates.ts`, `CaseModal.astro`, `CaseBlock.astro`.
 - Lectores con valores por defecto: `content.ts`, `portal-data.ts` (la interfaz `SiteSettings.sections` es igual en ambos), iconos de redes.
 Cada sitio define SUS módulos en `AdminApp.tsx`, SUS recursos en `src/data/admin-resources.ts` y SUS valores por defecto en `src/data/settings-defaults.json`.
-Al terminar, comparar los pares con `diff` (ignorando `../utils` vs `../lib`) para comprobar que no divergieron.
+Al terminar, comparar los pares con `diff` (ignorando `../utils` vs `../lib`) para ver en qué divergieron y confirmar que es a propósito.
 
 ## Diferencias legítimas
 - **Zona Lab, Curiosidades y el Teleprompter (`/lab/teleprompter/`) son solo de Mauricio.** Fernanda no los tiene: en su panel solo aparece la sección «Eventos» y su `curiosidades` queda en `false`.
