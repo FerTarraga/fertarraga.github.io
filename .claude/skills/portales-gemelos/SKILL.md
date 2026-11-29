@@ -21,7 +21,7 @@ description: Los portales de Mauricio (web-mauricio) y de Fernanda (web-fernanda
 Stack igual en ambos: Astro 5 (sitio estático) + Preact (panel `/admin/`) + Supabase propio (`https://api.velocitylab.com.ar`). Los datos viven en tablas con columna `site`.
 
 ## Backend
-- **`D:\Dev\_Mauglab\contabo`** — backend, migraciones y docs (NO es un repo git).
+- **`D:\Dev\_Mauglab\contabo`** — backend, migraciones y docs (repo git local, sin remoto).
 
 ## Archivos que deben ser IDÉNTICOS entre los dos portales (salvo la ruta de los imports)
 - `src/styles/personal-profile.css`, `src/styles/admin.css`.

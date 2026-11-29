@@ -4,4 +4,4 @@ Este proyecto y `D:\Dev\_Mauglab\web-mauricio` son dos portales con la misma pla
 
 - Nunca hacer push sin un «sí, publicar» explícito del usuario para ese cambio; publicar siempre los dos repos juntos.
 - Nunca imprimir contraseñas, tokens ni claves.
-- Backend y migraciones: `D:\Dev\_Mauglab\contabo` (no es un repo git).
+- Backend y migraciones: `D:\Dev\_Mauglab\contabo` (repo git local, sin remoto).
