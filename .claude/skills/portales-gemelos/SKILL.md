@@ -1,6 +1,6 @@
 ---
 name: portales-gemelos
-description: Los portales de Mauricio (spa-depot) y de Fernanda (spa-depot-fer) son gemelos: misma plantilla, mismo CMS, misma base. Usar SIEMPRE antes de cambiar código, estilos, panel o datos en cualquiera de los repos, y antes de publicar.
+description: Los portales de Mauricio (web-mauricio) y de Fernanda (web-fernanda) son gemelos: misma plantilla, mismo CMS, misma base. Usar SIEMPRE antes de cambiar código, estilos, panel o datos en cualquiera de los repos, y antes de publicar.
 ---
 
 # Portales gemelos (Mauricio y Fernanda)
@@ -10,7 +10,7 @@ description: Los portales de Mauricio (spa-depot) y de Fernanda (spa-depot-fer) 
 
 | | Mauricio | Fernanda |
 |---|---|---|
-| Carpeta | `D:\Dev\_Mauglab\spa-depot` | `D:\Dev\_Mauglab\spa-depot-fer` |
+| Carpeta | `D:\Dev\_Mauglab\web-mauricio` | `D:\Dev\_Mauglab\web-fernanda` |
 | Repo / rama | `mauricioglab/mauricioglab.github.io` / `master` | `FerTarraga/fertarraga.github.io` / `main` |
 | Dominio | mauricio.expertotech.com.ar | fernanda.expertotech.com.ar |
 | `SITE_ID` en la base | `mauricio` | `fernanda` |
