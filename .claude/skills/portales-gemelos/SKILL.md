@@ -10,7 +10,7 @@ description: Los portales de Mauricio (web-mauricio) y de Fernanda (web-fernanda
 
 | | Mauricio | Fernanda |
 |---|---|---|
-| Carpeta | `D:\Dev\_Mauglab\web-mauricio` | `D:\Dev\_Mauglab\web-fernanda` |
+| Carpeta | `D:\Dev\_Mauglab\servidor\web-mauricio` | `D:\Dev\_Mauglab\servidor\web-fernanda` |
 | Repo / rama | `mauricioglab/mauricioglab.github.io` / `master` | `FerTarraga/fertarraga.github.io` / `main` |
 | Dominio | mauricio.expertotech.com.ar | fernanda.expertotech.com.ar |
 | `SITE_ID` en la base | `mauricio` | `fernanda` |
@@ -21,7 +21,7 @@ description: Los portales de Mauricio (web-mauricio) y de Fernanda (web-fernanda
 Stack igual en ambos: Astro 5 (sitio estático) + Preact (panel `/admin/`) + Supabase propio (`https://api.velocitylab.com.ar`). Los datos viven en tablas con columna `site`.
 
 ## Backend
-- **`D:\Dev\_Mauglab\contabo`** — backend, migraciones y docs (repo git local, sin remoto).
+- **`D:\Dev\_Mauglab\servidor\infra`** — backend, migraciones y docs (repo git local, sin remoto).
 
 ## Archivos que deben ser IDÉNTICOS entre los dos portales (salvo la ruta de los imports)
 - `src/styles/personal-profile.css`, `src/styles/admin.css`.
@@ -39,7 +39,7 @@ Al terminar, comparar los pares con `diff` (ignorando `../utils` vs `../lib`) pa
 - Blog: Mauricio usa `BlogLayout.astro` (título + pestañas Artículos | Zona Lab + barra lateral con buscar, etiqueta y archivo); Fernanda usa `Base.astro` con `.pt-blog`. Mismo esquema visual, distinto layout.
 - Contenido, textos, colores de marca y proyectos son de cada persona.
 
-## Datos y backend (`D:\Dev\_Mauglab\contabo`)
+## Datos y backend (`D:\Dev\_Mauglab\servidor\infra`)
 - Migraciones SQL en `supabase/migrations/` (aplicar en el servidor Contabo, alias SSH `contabo`; respaldar antes). Edge Function `blog-ai` en `supabase/functions/blog-ai/` (se despliega copiándola a `/opt/stack/supabase/volumes/functions/` y reiniciando `functions`).
 - Seguridad: RLS por `profiles(role, site)` + `is_site_admin(site)` (un perfil con `site='*'` administra todos los sitios). Las tablas de contenido tienen el trigger `trigger_site_rebuild`, que dispara `repository_dispatch` según `private_settings` (`github_repo_<site>` / `github_token_<site>`).
 - Todo contenido nuevo lleva `site`, pares `*_en` para inglés y respeta RLS. Un cambio de esquema se aplica una sola vez, pero el código que lo usa va en los dos repos.
