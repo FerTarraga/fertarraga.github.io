@@ -18,7 +18,7 @@ description: Los portales de Mauricio (web-mauricio) y de Fernanda (web-fernanda
 | Páginas | `src/pages-personal/`, `src/pages-shared/` | `src/pages/`, `src/components/pages/` |
 | Hosting | GitHub Pages | GitHub Pages |
 
-Stack igual en ambos: Astro 5 (sitio estático) + Preact (panel `/admin/`) + Supabase propio (`https://api.velocitylab.com.ar`). Los datos viven en tablas con columna `site`.
+Stack igual en ambos: Astro 5 (sitio estático) + Preact (panel `/admin/`) + Supabase propio (`https://api.faseuno.com.ar`). Los datos viven en tablas con columna `site`.
 
 ## Backend
 - **`D:\Dev\_Mauglab\servidor\infra`** — backend, migraciones y docs (repo git local, sin remoto).

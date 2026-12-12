@@ -1,9 +1,9 @@
-// Cliente de datos: Supabase self-hosted en Contabo (https://api.velocitylab.com.ar).
+// Cliente de datos: Supabase self-hosted en Contabo (https://api.faseuno.com.ar).
 // Misma API que el sitio de Mauricio (`db.from()`, `db.auth`, `db.storage`).
 import { createClient } from '@supabase/supabase-js';
 import { SITE_ID } from '../data/site-id';
 
-const supabaseUrl = (import.meta.env.PUBLIC_SUPABASE_URL as string | undefined) || 'https://api.velocitylab.com.ar';
+const supabaseUrl = (import.meta.env.PUBLIC_SUPABASE_URL as string | undefined) || 'https://api.faseuno.com.ar';
 // Clave `anon`: pública por diseño. La seguridad real está en las políticas RLS de la base.
 const supabaseAnonKey = (import.meta.env.PUBLIC_SUPABASE_ANON_KEY as string | undefined) || '';
 const inBrowser = typeof window !== 'undefined';
