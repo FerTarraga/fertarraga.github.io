@@ -2,6 +2,7 @@
 // Sobre mí de Fernanda en español o inglés.
 import Base from '../../layouts/Base.astro';
 import SocialLinks from '../SocialLinks.astro';
+import BioLengths from '../BioLengths.astro';
 import { c, md } from '../../lib/content';
 import { getGallery } from '../../lib/portal-data';
 
@@ -11,8 +12,10 @@ const en = lang === 'en';
 const L = (es: string, enText: string) => (en ? enText : es);
 
 const t = (k: string) => c('sobre-mi', k, lang);
-const [pageTitle, subtitle, sample, contactButton] = await Promise.all(['page_title', 'subtitle', 'sample', 'contact_button'].map(t));
+const [pageTitle, subtitle, contactButton] = await Promise.all(['page_title', 'subtitle', 'contact_button'].map(t));
 const bio = await Promise.all([1, 2, 3, 4].map((n) => t(`bio_p${n}`)));
+const [bioMedia, bioCorta] = await Promise.all([t('bio_media'), t('bio_corta')]);
+const paragraphs = (text: string) => text.trim().split(/\n\s*\n/).filter(Boolean).map(md);
 const gallery = await getGallery(lang);
 const mosaic = [1, 2, 3].map((n) => gallery.get(`mosaico-${n}`)!);
 const trail = Array.from({ length: 10 }, (_, i) => gallery.get(`trayectoria-${i + 1}`)!);
@@ -31,8 +34,7 @@ const trail = Array.from({ length: 10 }, (_, i) => gallery.get(`trayectoria-${i 
     </div>
     <div class="pt-about-bio">
       <h2 id="profesion">{subtitle}</h2>
-      {bio.map((x) => <p set:html={md(x)} />)}
-      <p class="pt-sample">{sample}</p>
+      <BioLengths lang={lang} full={bio.map(md)} medium={paragraphs(bioMedia)} short={paragraphs(bioCorta)} />
       <nav class="pt-social pt-social-inline" aria-label={L('Redes sociales', 'Social networks')}><SocialLinks lang={lang} /></nav>
       <div class="pt-about-links">
         <a class="pt-button pt-button-cv" href={en ? '/en/contact/' : '/contacto/'}>{contactButton}</a>
