@@ -20,6 +20,7 @@ const settings = await getSettings(lang);
 const path = Astro.url.pathname;
 const isHere = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 const { title, description = SITE.tagline, current, form = false, noindex = true } = Astro.props;
+const supabaseOrigin = new URL(import.meta.env.PUBLIC_SUPABASE_URL || 'https://api.faseuno.com.ar').origin;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -32,6 +33,7 @@ const { title, description = SITE.tagline, current, form = false, noindex = true
   <link rel="icon" type="image/svg+xml" href="/assets/favicon-fernanda.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href={supabaseOrigin} crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Raleway:wght@300;700&display=swap" rel="stylesheet" />
 </head>
 <body class="pt-body">

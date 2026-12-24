@@ -1,4 +1,4 @@
-// Posts del blog de Fernanda (tabla `blogs`, columna site = 'fernanda'). Si la base no responde, el build sigue con la lista vacía.
+// Posts del blog de Fernanda (tabla `blogs`, columna site = 'fernanda'). Si la base no responde tras los reintentos, el build falla.
 import { db } from './db';
 import { SITE } from '../data/site';
 
@@ -13,7 +13,9 @@ export interface Post {
   categories: string[];
 }
 
-export async function getPosts(): Promise<Post[]> {
+let cache: Promise<Post[]> | null = null;
+
+async function loadPosts(): Promise<Post[]> {
   try {
     const { data, error } = await db
       .from('blogs')
@@ -33,9 +35,15 @@ export async function getPosts(): Promise<Post[]> {
       categories: Array.isArray(r.categories) ? r.categories : [],
     }));
   } catch (e) {
-    console.warn('No se pudieron cargar los posts del blog:', (e as Error).message ?? e);
-    return [];
+    const message = (e as Error)?.message ?? String(e);
+    console.warn('No se pudieron cargar los posts del blog:', message);
+    throw new Error(`No se pudieron cargar los posts del blog: ${message}`);
   }
+}
+
+export function getPosts(): Promise<Post[]> {
+  cache ??= loadPosts();
+  return cache;
 }
 
 export const formatDate = (d: Date) =>
